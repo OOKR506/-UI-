@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>윤희호 포트폴리오 발표</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..800&family=JetBrains+Mono:wght@400..700&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#0E1016;overflow:hidden;}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;}
+#stage>section{word-break:keep-all;position:absolute;inset:0;width:1920px;height:1080px;display:none;}
+#stage>section.on{display:flex;}
+#hud{position:fixed;right:16px;bottom:12px;font:14px 'JetBrains Mono',monospace;color:#888;}
+section { background:#F4F2EC; color:#14171F; font-family:'Noto Sans KR', Arial, sans-serif; padding:128px; box-sizing:border-box; display:flex; flex-direction:column; }
+section.dark { background:#14171F; color:#F4F2EC; }
+section.accent { background:#E8552A; color:#14171F; }
+
+.eyebrow { font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; font-weight:700; letter-spacing:2px; color:#B23A0E; margin:0 0 24px; }
+.dark .eyebrow { color:#FF8A5C; }
+.accent .eyebrow { color:#14171F; }
+
+h1 { font-size:120px; font-weight:800; line-height:1.08; margin:0; letter-spacing:-2px; }
+h2 { font-size:72px; font-weight:800; line-height:1.15; margin:0 0 56px; letter-spacing:-1px; }
+h3 { font-size:44px; font-weight:700; line-height:1.25; margin:0 0 16px; }
+p { font-size:32px; line-height:1.55; margin:0; color:#4A4F5C; }
+.dark p { color:#BCC0CC; }
+.accent p { color:#14171F; }
+.lede { font-size:44px; line-height:1.4; color:#14171F; font-weight:500; }
+.dark .lede { color:#F4F2EC; }
+.mono { font-family:'JetBrains Mono', 'Courier New', monospace; }
+.small { font-size:24px; }
+.hl { color:#B23A0E; }
+.dark .hl { color:#FF8A5C; }
+
+.split { display:flex; gap:72px; flex:1; }
+.col { flex:1; display:flex; flex-direction:column; }
+
+.cards { display:flex; gap:32px; flex:1; }
+.card { flex:1; background:#FBFBF8; border:2px solid #14171F; border-radius:20px; padding:48px; box-sizing:border-box; display:flex; flex-direction:column; gap:20px; }
+.dark .card { background:#1F232D; border-color:#3A3F4C; }
+.card .num { font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; font-weight:700; color:#B23A0E; }
+.dark .card .num { color:#FF8A5C; }
+
+.tags { display:flex; gap:12px; flex-wrap:wrap; }
+.tags .tag { font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; line-height:1.2; padding:8px 18px; border-radius:999px; background:#14171F; color:#F4F2EC; }
+.dark .tags .tag { background:#F4F2EC; color:#14171F; }
+
+.role { background:#14171F; border-radius:20px; padding:48px; box-sizing:border-box; display:flex; flex-direction:column; gap:16px; }
+.role .label { font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; font-weight:700; color:#FF8A5C; }
+.role .rtext { font-size:36px; line-height:1.4; color:#F4F2EC; font-weight:700; }
+.role .rsub { font-size:26px; line-height:1.5; color:#BCC0CC; }
+
+.list { display:flex; flex-direction:column; gap:20px; margin-top:40px; }
+.list .item { font-size:30px; line-height:1.45; color:#14171F; padding-left:28px; border-left:6px solid #E8552A; }
+.dark .list .item { color:#F4F2EC; }
+
+.window { background:#1F232D; border:2px solid #3A3F4C; border-radius:20px; overflow:hidden; display:flex; flex-direction:column; }
+.window .bar { background:#2A2F3B; padding:18px 28px; display:flex; gap:12px; align-items:center; }
+.window .bar p { font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; color:#BCC0CC; }
+.window .body { padding:40px; display:grid; grid-template-columns:repeat(3, 1fr); gap:24px; }
+.window .app { background:#14171F; border-radius:14px; padding:24px; font-size:26px; line-height:1.3; color:#F4F2EC; text-align:center; }
+
+.rows { display:flex; flex-direction:column; flex:1; }
+.row { display:flex; gap:56px; padding:36px 0; border-top:2px solid #14171F; align-items:flex-start; }
+.row:last-child { border-bottom:2px solid #14171F; }
+.row .k { width:440px; flex:none; font-size:36px; font-weight:700; color:#14171F; line-height:1.35; }
+.row .v { flex:1; font-size:30px; line-height:1.5; color:#4A4F5C; }
+.dark .row { border-color:#3A3F4C; }
+.dark .row .k { color:#F4F2EC; }
+.dark .row .v { color:#BCC0CC; }
+
+.rise { animation:rise 0.6s ease-out both; }
+.d1 { animation-delay:0.15s; }
+.d2 { animation-delay:0.3s; }
+.d3 { animation-delay:0.45s; }
+@keyframes rise { from { opacity:0; transform:translateY(24px); } }
+
+</style></head><body>
+<div id="stage">
+<section id="cover" style="justify-content:space-between;">
+<p class="eyebrow">FRONTEND PORTFOLIO · 2026 기말 발표</p>
+<div>
+<h1 class="rise">HeeHo OS</h1>
+<p class="lede rise d1" style="margin-top:32px;">윤희호의 작업실 — 프론트엔드 포트폴리오</p>
+</div>
+<div style="display:flex; justify-content:space-between; align-items:flex-end;">
+<p>신구대학교 컴퓨터소프트웨어과 윤희호</p>
+<p class="mono hl">LET'S SHIP IT</p>
+</div>
+
+</section>
+<section id="about">
+<p class="eyebrow">01 · 개발자 소개</p>
+<h2>만들면 배포까지,<br>끝까지 가는 개발자</h2>
+<div class="cards">
+<div class="card rise">
+<p class="num">WHO</p>
+<h3>윤희호</h3>
+<p>신구대학교 컴퓨터소프트웨어과 22학번<br>2027년 2월 졸업 예정</p>
+</div>
+<div class="card rise d1">
+<p class="num">WHAT</p>
+<h3>프로젝트 3개</h3>
+<p>협업 웹앱 · 학급 커뮤니티 · AI 코칭 앱<br>모두 실제로 배포까지 진행</p>
+</div>
+<div class="card rise d2">
+<p class="num">PROOF</p>
+<h3>우수 발표 논문상</h3>
+<p>KAICTS 2026 추계학술대회<br>CoachFit 논문 발표</p>
+</div>
+</div>
+
+</section>
+<section id="site">
+<p class="eyebrow">02 · 포트폴리오 사이트</p>
+<div class="split">
+<div class="col">
+<h2>포트폴리오를<br>운영체제처럼</h2>
+<p>바탕화면의 아이콘을 누르면 창이 열리고, 그 안에서 프로젝트와 협업 기록을 둘러보는 구조입니다.</p>
+<div class="list">
+<p class="item">기본 모드 “LET'S SHIP IT” + 데스크톱 모드 “HeeHo OS”</p>
+<p class="item">GitHub Pages로 직접 배포</p>
+</div>
+</div>
+<div class="col" style="justify-content:center;">
+<div class="window rise">
+<div class="bar"><p>● ● ●&nbsp;&nbsp;HeeHo OS — Desktop</p></div>
+<div class="body">
+<p class="app">포트폴리오<br>안내</p>
+<p class="app">프로젝트<br>모음</p>
+<p class="app">협업<br>기록</p>
+<p class="app">개발자<br>소개</p>
+<p class="app">터미널</p>
+<p class="app">메일<br>보내기</p>
+</div>
+</div>
+<p class="small mono" style="margin-top:24px;">ookr506.github.io/YUN_Portfolio</p>
+</div>
+</div>
+
+</section>
+<section id="projects">
+<p class="eyebrow">03 · 프로젝트</p>
+<h2>사이트에 담은 세 가지 프로젝트</h2>
+<div class="cards">
+<div class="card rise">
+<p class="num">FILE 01</p>
+<h3>Syncspace</h3>
+<p>팀 협업·일정 관리 웹앱<br>졸업작품 · 4인 팀</p>
+<div class="tags" style="margin-top:auto;"><p class="tag">JavaScript</p><p class="tag">Firebase</p></div>
+</div>
+<div class="card rise d1">
+<p class="num">FILE 02</p>
+<h3>CoachFit</h3>
+<p>운동 기록 + AI 코칭 모바일 앱<br>2인 팀 · 학회 발표</p>
+<div class="tags" style="margin-top:auto;"><p class="tag">Flutter</p><p class="tag">Dart</p></div>
+</div>
+<div class="card rise d2">
+<p class="num">FILE 03</p>
+<h3>C반 카페</h3>
+<p>네이버 카페 스타일 학급 커뮤니티<br>4인 팀 “C반놈들”</p>
+<div class="tags" style="margin-top:auto;"><p class="tag">HTML/JS</p><p class="tag">Firebase</p></div>
+</div>
+</div>
+
+</section>
+<section id="syncspace">
+<p class="eyebrow">FILE 01 · 졸업작품 · 4인 팀</p>
+<h2>Syncspace</h2>
+<div class="split">
+<div class="col">
+<p class="lede">팀 프로젝트의 할 일과 일정을 한곳에서 관리하는 협업 웹앱</p>
+<div class="list">
+<p class="item">칸반보드 드래그 앤 드롭, 캘린더 일정 관리</p>
+<p class="item">팀 채팅 · 실시간 알림 · 파일 첨부</p>
+<p class="item">역할별(기획·디자인·프론트·백엔드·QA) 진행률</p>
+</div>
+<div class="tags" style="margin-top:auto;"><p class="tag">JavaScript</p><p class="tag">Firebase Auth</p><p class="tag">Firestore</p><p class="tag">Hosting</p></div>
+</div>
+<div class="col" style="gap:32px;">
+<div class="role rise">
+<p class="label">MY ROLE</p>
+<p class="rtext">칸반 · 캘린더 화면<br>+ Firebase 연동</p>
+<p class="rsub">작업 카드 이동과 일정 데이터를 Firestore와 주고받는 부분을 맡았습니다.</p>
+</div>
+<div class="card rise d1" style="flex:none;">
+<p class="num">DECISION</p>
+<p style="color:#14171F;">메뉴 <b>12개 → 8개</b>로 정리<br>쓰지 않는 기능은 과감히 덜어냈습니다.</p>
+</div>
+</div>
+</div>
+
+</section>
+<section id="coachfit">
+<p class="eyebrow">FILE 02 · 2인 팀 · 학회 발표</p>
+<h2>CoachFit</h2>
+<div class="split">
+<div class="col">
+<p class="lede">운동을 기록하면 AI가 코칭해 주는 피트니스 모바일 앱</p>
+<div class="list">
+<p class="item">Flutter 앱 + FastAPI 백엔드</p>
+<p class="item">LLM과 규칙 기반을 섞은 하이브리드 AI 코칭</p>
+<p class="item">운동 기록을 fl_chart 그래프로 시각화</p>
+</div>
+<div class="tags" style="margin-top:auto;"><p class="tag">Flutter</p><p class="tag">Dart</p><p class="tag">fl_chart</p></div>
+</div>
+<div class="col" style="gap:32px;">
+<div class="role rise">
+<p class="label">MY ROLE</p>
+<p class="rtext">Flutter 모바일 앱<br>전담 개발</p>
+<p class="rsub">사용자가 보는 앱 화면 전체를 맡았습니다.</p>
+</div>
+<div class="card rise d1" style="flex:none;">
+<p class="num">RESULT</p>
+<p style="color:#14171F;"><b>KAICTS 2026 추계학술대회<br>우수 발표 논문상</b></p>
+</div>
+</div>
+</div>
+
+</section>
+<section id="cban">
+<p class="eyebrow">FILE 03 · 4인 팀 “C반놈들”</p>
+<h2>C반 카페</h2>
+<div class="split">
+<div class="col">
+<p class="lede">우리 반을 위한 네이버 카페 스타일 커뮤니티 사이트</p>
+<div class="list">
+<p class="item">게시판 · 채팅 · 투표 · D-Day · 미니게임 · 알림</p>
+<p class="item">Figma로 데스크톱·모바일 UI를 다시 설계해 코드에 적용</p>
+<p class="item">소프트웨어공학 전시회 보드 2장 제작</p>
+</div>
+<div class="tags" style="margin-top:auto;"><p class="tag">HTML</p><p class="tag">JavaScript</p><p class="tag">Firebase</p><p class="tag">Figma</p></div>
+</div>
+<div class="col" style="gap:32px;">
+<div class="role rise">
+<p class="label">MY ROLE</p>
+<p class="rtext">로그인 · 회원가입 · 검색 화면<br>+ 주요 기능 구현</p>
+<p class="rsub">맡은 화면에서 시작해 Firebase 기능과 UI 개편까지 이어서 작업했습니다.</p>
+</div>
+<div class="card rise d1" style="flex:none;">
+<p class="num">REAL USERS</p>
+<p style="color:#14171F;">과제용이 아니라<br><b>우리 반이 실제로 쓰는 사이트</b></p>
+</div>
+</div>
+</div>
+
+</section>
+<section id="lessons">
+<p class="eyebrow">04 · 부딪힌 문제와 선택</p>
+<h2>만들면서 내린 판단</h2>
+<div class="rows">
+<div class="row rise"><p class="k">졸업하면 학교 계정이 사라진다</p><p class="v">Syncspace와 C반 카페를 학교 계정 Firebase에서 개인 계정의 새 프로젝트로 옮겨 다시 배포했습니다.</p></div>
+<div class="row rise d1"><p class="k">기능이 늘수록 쓰기 어려워졌다</p><p class="v">Syncspace 메뉴를 12개에서 8개로 줄이고, 진행률은 작업 개수 대신 파트별로 직접 입력하게 바꿨습니다.</p></div>
+<div class="row rise d2"><p class="k">외부 API가 만료됐다</p><p class="v">CoachFit은 데모가 멈춘 상태를 숨기지 않고 사이트에 그대로 밝히고, GitHub 코드로 보여줍니다.</p></div>
+</div>
+
+</section>
+<section id="next">
+<p class="eyebrow">05 · TODO.next</p>
+<h2>지금의 빈칸, 다음에 채울 것</h2>
+<div class="cards">
+<div class="card rise">
+<p class="num">01</p>
+<h3>더 빠른 칸반</h3>
+<p>화면을 먼저 바꾸고 서버에는 나중에 동기화해서, 드래그 후 기다림을 없애기</p>
+</div>
+<div class="card rise d1">
+<p class="num">02</p>
+<h3>자동 테스트</h3>
+<p>칸반과 캘린더의 주요 흐름을 자동 테스트로 확인하기</p>
+</div>
+<div class="card rise d2">
+<p class="num">03</p>
+<h3>많은 데이터 대비</h3>
+<p>작업이 200개를 넘으면 페이지를 나눠 불러오기</p>
+</div>
+</div>
+
+</section>
+<section id="thanks" style="justify-content:space-between;">
+<p class="eyebrow">END · THANK YOU</p>
+<div>
+<h1 class="rise">LET'S SHIP IT.</h1>
+<p class="lede rise d1" style="margin-top:32px; color:#14171F;">들어주셔서 감사합니다.</p>
+</div>
+<div style="display:flex; justify-content:space-between; align-items:flex-end;">
+<p class="mono">ookr506.github.io/YUN_Portfolio</p>
+<p>윤희호</p>
+</div>
+
+</section>
+</div>
+<div id="hud"></div>
+<script>
+const s=[...document.querySelectorAll('#stage>section')],st=document.getElementById('stage'),hud=document.getElementById('hud');
+let i=0;
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`scale(${k}) translate(-50%,-50%)`;}
+function go(n){i=Math.max(0,Math.min(s.length-1,n));s.forEach((e,j)=>e.classList.toggle('on',j===i));hud.textContent=(i+1)+' / '+s.length;}
+addEventListener('resize',fit);
+addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(e.key))go(i+1);if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key))go(i-1);if(e.key==='f')document.documentElement.requestFullscreen();});
+addEventListener('click',e=>go(e.clientX>innerWidth/3?i+1:i-1));
+fit();go(0);
+</script></body></html>
